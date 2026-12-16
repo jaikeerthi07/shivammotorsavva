@@ -88,6 +88,16 @@ def create_app():
             db.session.commit()
             print("Seeded default user types.")
 
+        from app.models.login import login as LoginUser
+        if LoginUser.query.count() == 0:
+            db.session.add(LoginUser(
+                email='ad@gmail.com',
+                username='ad',
+                password='admin123'
+            ))
+            db.session.commit()
+            print("Seeded default demo admin login.")
+
     # Health Check Route
     @app.route('/api/health', methods=['GET'])
     def health_check():
