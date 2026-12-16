@@ -13,7 +13,11 @@ supplier_bp = Blueprint('supplier', __name__)
 # Get the directory where this file is located
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # Go up one level to the backend root and then into uploads folder
-UPLOAD_FOLDER = os.path.join(os.path.dirname(BASE_DIR), 'uploads')
+UPLOAD_FOLDER = (
+    '/tmp/uploads'
+    if os.environ.get('VERCEL')
+    else os.path.join(os.path.dirname(BASE_DIR), 'uploads')
+)
 ALLOWED_EXTENSIONS = {'pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png', 'txt'}
 MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size
 
