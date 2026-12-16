@@ -12,7 +12,7 @@ import {
   FaWrench,
 } from 'react-icons/fa';
 
-const API_BASE = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api`;
+const API_BASE = `${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/api`;
 
 const BIKE_SERVICE_CATEGORIES = [
   'Periodic Service',

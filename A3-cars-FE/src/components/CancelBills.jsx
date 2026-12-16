@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, FileText, X, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 
-const API_BASE_URL = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api`;
+const API_BASE_URL = `${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/api`;
 
 const api = axios.create({
   baseURL: API_BASE_URL,

@@ -37,7 +37,7 @@ const Holidays = () => {
   const userType = user?.user_type || "";
 
   const api = axios.create({
-    baseURL: `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/`,
+    baseURL: `${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/`,
     headers: {
       Authorization: token ? `Bearer ${token}` : "",
     },

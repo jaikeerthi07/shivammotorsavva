@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "A3-cars-BE/api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "A3-cars-FE/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(api|uploads|services|bills|service-items|analytics|service-bills|user-types|suppliers-with-items|suppliers|payments|payment-analytics|modules|permissions|save-permissions|bulk-save-permissions|check-permission|restore-permissions|permission-presets|backup-permissions|reset-user-type|discounts|list|all|search|bulk)(.*)",
+      "dest": "/A3-cars-BE/api/index.py"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "/A3-cars-FE/static/$1"
+    },
+    {
+      "src": "/(.*\\.(png|jpg|jpeg|gif|svg|ico|json|txt|css|js|map))",
+      "dest": "/A3-cars-FE/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/A3-cars-FE/index.html"
+    }
+  ]
+}
