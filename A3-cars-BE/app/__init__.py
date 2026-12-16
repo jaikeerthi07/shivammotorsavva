@@ -77,6 +77,9 @@ def create_app():
     
     # Seed default user types if table is empty
     with app.app_context():
+        import os
+        os.makedirs(app.config.get('UPLOAD_FOLDER', '/tmp/uploads'), exist_ok=True)
+        db.create_all()
         from app.models.usertype import UserType
         if UserType.query.count() == 0:
             defaults = ['Admin', 'Manager', 'Sales', 'Technician', 'Accountant', 'HR', 'Employee']

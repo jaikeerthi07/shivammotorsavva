@@ -17,7 +17,7 @@ import {
   FaTrash,
 } from "react-icons/fa";
 
-const API = "http://localhost:5000/api";
+const API = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api`;
 
 // eslint-disable-next-line no-unused-vars
 const STATUS_COLORS = {

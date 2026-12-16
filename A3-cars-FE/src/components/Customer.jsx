@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { useNavigate } from 'react-router-dom';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api`;
 
 const CustomerDetailsPage = () => {
   // eslint-disable-next-line no-unused-vars

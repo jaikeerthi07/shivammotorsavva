@@ -13,7 +13,7 @@ import {
   FaExclamationCircle,
 } from 'react-icons/fa';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api`;
 
 // Predefined SPARES & WORK items directly from the SHIVAM MOTO WORK SHEET document
 const DEFAULT_SPARES_AND_WORKS = [

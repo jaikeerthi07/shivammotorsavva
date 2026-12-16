@@ -20,7 +20,7 @@ const Salary = () => {
   const [toast, setToast] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const API_BASE_URL = "http://localhost:5000/api/salary";
+  const API_BASE_URL = `${(process.env.REACT_APP_API_URL || 'http://localhost:5000')}/api/salary`;
   const token = localStorage.getItem("token");
 
   const api = axios.create({
