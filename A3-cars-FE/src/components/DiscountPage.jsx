@@ -75,7 +75,7 @@ const DiscountPage = () => {
   const inputRefs = useRef({});
 
   // API Base URL - change this to your backend URL
-  const API_BASE_URL = `${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/api`;
+  const API_BASE_URL = `${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? window.location.origin : 'http://localhost:5000'))}/api`;
 
   // Fetch ranges from backend on component mount
   useEffect(() => {
@@ -799,7 +799,7 @@ export default DiscountPage;
 // Utility function for other components to use discount ranges
 export const getApplicableDiscount = async (amount) => {
   try {
-    const response = await fetch(`${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/api/discounts`);
+    const response = await fetch(`${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? window.location.origin : 'http://localhost:5000'))}/api/discounts`);
     if (!response.ok) throw new Error('Failed to load discount ranges');
     const ranges = await response.json();
     
@@ -820,7 +820,7 @@ export const getApplicableDiscount = async (amount) => {
 // Utility function to get all discount ranges
 export const getDiscountRanges = async () => {
   try {
-    const response = await fetch(`${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? '' : 'http://localhost:5000'))}/api/discounts`);
+    const response = await fetch(`${(process.env.REACT_APP_API_URL !== undefined ? process.env.REACT_APP_API_URL : (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' ? window.location.origin : 'http://localhost:5000'))}/api/discounts`);
     if (!response.ok) throw new Error('Failed to load discount ranges');
     return await response.json();
   } catch (error) {
